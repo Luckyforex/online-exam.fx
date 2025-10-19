@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Online Forex/Stock Exam with Camera</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;padding:16px;background:#f7f7fb;color:#111}
+    .card{background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(20,20,50,.06);padding:18px;margin:12px 0}
+    h1{margin:0 0 8px}
+    label{display:block;margin:8px 0 4px;font-weight:600}
+    input,textarea,select,button{font-size:15px;padding:8px;border-radius:6px;border:1px solid #ddd;width:100%;box-sizing:border-box}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    .small{width:140px}
+    .muted{color:#666;font-size:13px}
+    .btn{cursor:pointer}
+    .btn-primary{background:#2563eb;color:#fff;border:none}
+    .btn-ghost{background:transparent;border:1px solid #ddd}
+    .question{padding:10px;border-radius:8px;border:1px dashed #e6e6ef;margin-bottom:8px}
+    .center{text-align:center}
+    .flex{display:flex;gap:8px}
+    video{width:100%;max-width:300px;margin-top:10px;border:1px solid #ccc;border-radius:8px}
+  </style>
+</head>
+<body>
+  <h1>Online Forex/Stock Exam</h1>
+  <div class="card" id="teacherCard">
+    <h2>Host: Lucky Shukla</h2>
+    <div class="muted">🔐 Password: luckyfx<br>👩‍🎓 Students: Anant Shukla, Sujal Shukla, Siya Sharda (Slot for one more student)</div>
+
+    <label>Exam Title</label>
+    <input id="examTitle" value="Forex & Stock Market Basics Test">
+
+    <label>Student Names (max 4) — one per line</label>
+    <textarea id="students" rows="4">Anant Shukla
+Sujal Shukla
+Siya Sharda
+</textarea>
+
+    <label>Questions (MCQs + Short-answer)</label>
+    <textarea id="questions" rows="60">PART A — 15 MCQs
+1) What does a green candle indicate?
+A) Price went down
+B) Price went up
+C) Market closed
+D) No change
+
+2) What does a red candle show?
+A) Price went up
+B) Price went down
+C) Candle reversed
+D) None
+
+3) What is a bullish trend?
+A) Price is falling
+B) Price is rising
+C) Price is sideways
+D) No trade
+
+4) What is a bearish trend?
+A) Price rising
+B) Price falling
+C) Candle broke high
+D) Candle broke low
+
+5) What is a Doji pattern?
+A) Candle with big body
+B) Candle with small body and equal open-close
+C) Hammer pattern
+D) Engulfing pattern
+
+6) What is a Bullish Engulfing pattern?
+A) Red candle covers green
+B) Green candle covers red
+C) Two red candles together
+D) Doji between green candles
+
+7) What is a Bearish Engulfing pattern?
+A) Green covers red
+B) Red covers green
+C) Both candles green
+D) Candle without shadow
+
+8) What is a Hammer pattern?
+A) Candle with long upper wick
+B) Candle with long lower wick
+C) Doji candle
+D) Red candle only
+
+9) What is Resistance?
+A) A level where price falls again
+B) A level where price rises
+C) A sideways level
+D) None
+
+10) What is Support?
+A) Where price falls
+B) Where price bounces up
+C) Candle reversal
+D) Top of market
+
+11) What is Breakout?
+A) Price moves above resistance or below support
+B) Candle closes inside range
+C) Candle reverses
+D) Market is closed
+
+12) What is Volume in trading?
+A) Candle height
+B) Total traded quantity
+C) Candle color
+D) Market noise
+
+13) What is a Shooting Star?
+A) Candle with long upper wick, small body
+B) Candle with long lower wick
+C) Candle with no wick
+D) Candle with equal wick
+
+14) What is a Trendline?
+A) A line showing random data
+B) A line joining highs or lows
+C) Moving average
+D) Bollinger band
+
+15) What does “forex” mean?
+A) Foreign Exchange Market
+B) Food Exchange
+C) Future Exchange
+D) None
+
+PART B — 15 Short Answer Questions
+1) What is a candlestick chart?
+2) Explain the meaning of bullish and bearish.
+3) What happens when a candle reverses?
+4) What is Support?
+5) What is Resistance?
+6) Define a Bullish Engulfing pattern.
+7) Define a Bearish Engulfing pattern.
+8) What is a Doji and what does it show?
+9) What is a Hammer pattern?
+10) What is a Shooting Star pattern?
+11) What is Breakout in trading?
+12) What is Volume and why is it important?
+13) What is a Trendline used for?
+14) What is a Pullback in trading?
+15) Write two stock names, two crypto names, and two forex pairs.
+</textarea>
+
+    <div class="row" style="margin-top:10px;">
+      <div class="col small">
+        <label>Duration (minutes)</label>
+        <input id="duration" type="number" value="30">
+      </div>
+      <div class="col small">
+        <label>Attempts per student</label>
+        <input id="attempts" type="number" value="1">
+      </div>
+      <div class="col">
+        <label>&nbsp;</label>
+        <div class="flex">
+          <button class="btn btn-primary" id="generateBtn">Generate Share URL</button>
+          <button class="btn btn-ghost" id="downloadTemplate">Download HTML</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <label>Share URL (students open this link)</label>
+      <input id="shareUrl" readonly>
+      <div class="muted" style="margin-top:6px">Students must allow camera & microphone before starting.</div>
+    </div>
+  </div>
+
+  <div class="card" id="studentPortal">
+    <h2>Student Portal</h2>
+    <label>Select Student</label>
+    <select id="studentSelect"></select>
+    <div style="margin-top:8px" class="flex">
+      <button class="btn btn-primary" id="startExamBtn">Start Exam</button>
+    </div>
+
+    <div id="cameraBlock" style="display:none; margin-top:12px;">
+      <h3>Enable Camera & Microphone</h3>
+      <video id="video" autoplay playsinline></video>
+      <button class="btn btn-primary" id="cameraAllowBtn" style="margin-top:8px;">Allow & Continue</button>
+    </div>
+
+    <div id="examBlock" style="display:none; margin-top:12px;">
+      <div class="center muted" id="timer">Time left: --:--</div>
+      <div id="questionsContainer"></div>
+      <div style="margin-top:10px" class="flex">
+        <button class="btn btn-primary" id="submitBtn">Submit Answers</button>
+        <button class="btn btn-ghost" id="endEarlyBtn">End Early</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// Student selection
+const studentSelect = document.getElementById('studentSelect');
+const startExamBtn = document.getElementById('startExamBtn');
+const cameraBlock = document.getElementById('cameraBlock');
+const cameraAllowBtn = document.getElementById('cameraAllowBtn');
+const video = document.getElementById('video');
+const examBlock = document.getElementById('examBlock');
+
+const students = ['Anant Shukla','Sujal Shukla','Siya Sharda'];
+students.forEach((s,i)=> studentSelect.innerHTML += `<option value='${i}'>${s}</option>`);
+
+startExamBtn.addEventListener('click',()=>{
+  const idx = studentSelect.value;
+  if(idx===''){alert('Select a student.'); return;}
+  cameraBlock.style.display='block';
+});
+
+cameraAllowBtn.addEventListener('click',()=>{
+  navigator.mediaDevices.getUserMedia({video:true,audio:true})
+  .then(stream=>{
+    video.srcObject = stream;
+    cameraBlock.style.display='none';
+    examBlock.style.display='block';
+    // Here you can also start timer and render questions from textarea
+  })
+  .catch(err=>alert('Camera/Microphone access denied: '+err));
+});
+</script>
+</body>
+</html>
